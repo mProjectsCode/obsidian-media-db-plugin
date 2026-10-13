@@ -55,10 +55,7 @@ export enum OutcomeStatus {
 }
 
 export type Outcome<T, E> =
-	| { status: OutcomeStatus.Ok; data: T }
-	| { status: OutcomeStatus.Cancelled }
-	| { status: OutcomeStatus.Skipped }
-	| { status: OutcomeStatus.Error; error: E };
+	{ status: OutcomeStatus.Ok; data: T } | { status: OutcomeStatus.Cancelled } | { status: OutcomeStatus.Skipped } | { status: OutcomeStatus.Error; error: E };
 
 export function cancelled(): Outcome<never, never> {
 	return { status: OutcomeStatus.Cancelled };

@@ -3,3 +3,6 @@ node_modules
 package-lock.json
 data.json
 main.js
+dist
+artifacts
+bun.lock

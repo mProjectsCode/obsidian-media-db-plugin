@@ -1651,18 +1651,7 @@ export interface components {
 		 * @enum {string}
 		 */
 		club_search_query_category:
-			| 'anime'
-			| 'manga'
-			| 'actors_and_artists'
-			| 'characters'
-			| 'cities_and_neighborhoods'
-			| 'companies'
-			| 'conventions'
-			| 'games'
-			| 'japan'
-			| 'music'
-			| 'other'
-			| 'schools';
+			'anime' | 'manga' | 'actors_and_artists' | 'characters' | 'cities_and_neighborhoods' | 'companies' | 'conventions' | 'games' | 'japan' | 'music' | 'other' | 'schools';
 		/**
 		 * @description Club Search Query OrderBy
 		 * @enum {string}
@@ -1698,18 +1687,7 @@ export interface components {
 		 * @enum {string}
 		 */
 		manga_search_query_orderby:
-			| 'mal_id'
-			| 'title'
-			| 'start_date'
-			| 'end_date'
-			| 'chapters'
-			| 'volumes'
-			| 'score'
-			| 'scored_by'
-			| 'rank'
-			| 'popularity'
-			| 'members'
-			| 'favorites';
+			'mal_id' | 'title' | 'start_date' | 'end_date' | 'chapters' | 'volumes' | 'score' | 'scored_by' | 'rank' | 'popularity' | 'members' | 'favorites';
 		/**
 		 * @description Available Manga statuses
 		 * @enum {string}
@@ -2352,18 +2330,7 @@ export interface components {
 			 * @enum {string}
 			 */
 			category?:
-				| 'actors & artists'
-				| 'anime'
-				| 'characters'
-				| 'cities & neighborhoods'
-				| 'companies'
-				| 'conventions'
-				| 'games'
-				| 'japan'
-				| 'manga'
-				| 'music'
-				| 'others'
-				| 'schools';
+				'actors & artists' | 'anime' | 'characters' | 'cities & neighborhoods' | 'companies' | 'conventions' | 'games' | 'japan' | 'manga' | 'music' | 'others' | 'schools';
 			/** @description Date Created ISO8601 */
 			created?: string;
 			/**

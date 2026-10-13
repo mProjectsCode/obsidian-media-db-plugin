@@ -25,5 +25,5 @@
 		"allowSyntheticDefaultImports": true,
 		"types": ["vite/client"]
 	},
-	"include": ["packages/obsidian/**/*.ts"]
+	"include": ["packages/obsidian/**/*.ts", "packages/schemas/src/**/*.ts"]
 }

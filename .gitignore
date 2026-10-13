@@ -1,5 +1,5 @@
 # vscode
-.vscode 
+.vscode
 
 # Intellij
 *.iml
@@ -38,3 +38,5 @@ exampleVault/.obsidian/plugins/obsidian-media-db-plugin/*
 exampleVault/Media DB/*
 meta.txt
 dist/
+/dist/
+/artifacts/
