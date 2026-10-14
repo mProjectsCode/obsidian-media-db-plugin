@@ -35,7 +35,9 @@ export function andThen<T, E, U>(result: Result<T, E>, binder: (value: T) => Res
 }
 
 export function tapError<T, E>(result: Result<T, E>, sideEffect: (error: E) => void): Result<T, E> {
-	if (!result.ok) sideEffect(result.error);
+	if (!result.ok) {
+		sideEffect(result.error);
+	}
 	return result;
 }
 

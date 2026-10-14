@@ -261,7 +261,6 @@ export type ModelToData<T> = {
 
 export async function imageUrlExists(url: string): Promise<boolean> {
 	try {
-		// @ts-ignore
 		const response = await requestUrl({
 			url,
 			method: 'HEAD',
@@ -302,8 +301,7 @@ export async function obsidianFetch(input: Request): Promise<Response> {
 		ok: res.status >= 200 && res.status < 300,
 		status: res.status,
 		headers: responseHeaders,
-		// eslint-disable-next-line
-		json: async () => res.json,
+		json: async (): Promise<unknown> => res.json as unknown,
 		text: async () => res.text,
 	} as Response;
 }

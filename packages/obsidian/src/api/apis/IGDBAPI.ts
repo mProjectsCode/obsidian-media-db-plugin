@@ -62,7 +62,9 @@ export class IGDBAPI extends APIModel {
 
 	private async getAuthToken(): Promise<Result<string, MDBError>> {
 		const currentTime = Date.now();
-		if (this.accessToken && currentTime < this.tokenExpiry) return ok(this.accessToken);
+		if (this.accessToken && currentTime < this.tokenExpiry) {
+			return ok(this.accessToken);
+		}
 
 		const clientId = this.plugin.app.secretStorage.getSecret(this.plugin.settings.IGDBClientId);
 		const clientSecret = this.plugin.app.secretStorage.getSecret(this.plugin.settings.IGDBClientSecret);
@@ -231,8 +233,12 @@ export class IGDBAPI extends APIModel {
 		const developers: string[] = [];
 		const publishers: string[] = [];
 		result.involved_companies?.forEach(c => {
-			if (c.developer) developers.push(c.company.name);
-			if (c.publisher) publishers.push(c.company.name);
+			if (c.developer) {
+				developers.push(c.company.name);
+			}
+			if (c.publisher) {
+				publishers.push(c.company.name);
+			}
 		});
 		const dateStr = result.first_release_date ? new Date(result.first_release_date * 1000).toISOString().split('T')[0] : '';
 		const image = result.cover?.url ? 'https:' + result.cover.url.replace('t_thumb', 't_cover_big') : '';

@@ -399,7 +399,9 @@ export class TMDBSeasonAPI extends APIModel {
 		let airedTo = 'unknown';
 		if (Array.isArray(seasonData.episodes) && seasonData.episodes.length > 0) {
 			const lastEp = seasonData.episodes[seasonData.episodes.length - 1];
-			if (lastEp?.air_date) airedTo = lastEp.air_date;
+			if (lastEp?.air_date) {
+				airedTo = lastEp.air_date;
+			}
 		}
 		const formattedAiredTo = airedTo === 'unknown' ? 'unknown' : (this.plugin.dateFormatter.format(airedTo, this.apiDateFormat) ?? airedTo);
 

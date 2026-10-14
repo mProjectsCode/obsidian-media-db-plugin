@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
-import { andThen, cancelled, err, failure, fromPromise, isErr, isOk, mapError, mapResult, ok, OutcomeStatus, skipped, success, tapError } from 'packages/obsidian/src/utils/result';
 import type { Result } from 'packages/obsidian/src/utils/result';
+import { andThen, cancelled, err, failure, fromPromise, isErr, isOk, mapError, mapResult, ok, OutcomeStatus, skipped, success, tapError } from 'packages/obsidian/src/utils/result';
 
 test('Result helpers construct and narrow ok and error values', () => {
 	const good = ok(2);

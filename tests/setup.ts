@@ -1,9 +1,15 @@
 import { mock } from 'bun:test';
 
 function parseScalar(value: string): unknown {
-	if (value === 'true') return true;
-	if (value === 'false') return false;
-	if (/^-?\d+(\.\d+)?$/.test(value)) return Number(value);
+	if (value === 'true') {
+		return true;
+	}
+	if (value === 'false') {
+		return false;
+	}
+	if (/^-?\d+(\.\d+)?$/.test(value)) {
+		return Number(value);
+	}
 	return value.replace(/^['"]|['"]$/g, '');
 }
 
@@ -12,7 +18,9 @@ function parseSimpleYaml(yaml: string): Record<string, unknown> {
 
 	for (const line of yaml.split('\n')) {
 		const match = /^([^:#][^:]*):\s*(.*)$/.exec(line.trim());
-		if (!match) continue;
+		if (!match) {
+			continue;
+		}
 
 		const [, key, value] = match;
 		result[key] =
@@ -28,7 +36,9 @@ function parseSimpleYaml(yaml: string): Record<string, unknown> {
 }
 
 function stringifySimpleYaml(value: unknown): string {
-	if (!value || typeof value !== 'object') return String(value);
+	if (!value || typeof value !== 'object') {
+		return String(value);
+	}
 
 	return Object.entries(value as Record<string, unknown>)
 		.map(([key, entry]) => `${key}: ${Array.isArray(entry) ? `[${entry.join(', ')}]` : String(entry)}`)

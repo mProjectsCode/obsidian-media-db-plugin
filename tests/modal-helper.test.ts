@@ -1,8 +1,9 @@
 import { expect, test } from 'bun:test';
 import type MediaDbPlugin from 'packages/obsidian/src/main';
-import { ModalHelper, type ModalLifecycle, type ModalSession } from 'packages/obsidian/src/utils/ModalHelper';
+import { ModalHelper } from 'packages/obsidian/src/utils/ModalHelper';
 import type { MDBError } from 'packages/obsidian/src/utils/MDBError';
 import { MDBErrorKind } from 'packages/obsidian/src/utils/MDBError';
+import type { ModalLifecycle, ModalSession } from 'packages/obsidian/src/utils/ModalHelper';
 import { OutcomeStatus } from 'packages/obsidian/src/utils/result';
 
 class FakeModal implements ModalLifecycle {

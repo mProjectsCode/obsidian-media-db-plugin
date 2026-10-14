@@ -303,7 +303,9 @@ function extractTracksFromMedia(media: MediaResponse['media']): {
 	duration: string;
 	featuredArtists: string[];
 }[] {
-	if (!media || media.length === 0 || !media[0].tracks) return [];
+	if (!media || media.length === 0 || !media[0].tracks) {
+		return [];
+	}
 
 	return media[0].tracks.map((track, index) => {
 		const title = track.title ?? track.recording?.title ?? 'Unknown Title';

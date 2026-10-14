@@ -56,8 +56,12 @@ export class OpenLibraryAPI extends APIModel {
 	}
 
 	private detectIdKind(id: string): OpenLibraryIdKind {
-		if (/\/books\/OL\d+M/i.test(id)) return 'book';
-		if (/\/isbn\/\d+/i.test(id)) return 'book';
+		if (/\/books\/OL\d+M/i.test(id)) {
+			return 'book';
+		}
+		if (/\/isbn\/\d+/i.test(id)) {
+			return 'book';
+		}
 		return 'search';
 	}
 
@@ -66,7 +70,9 @@ export class OpenLibraryAPI extends APIModel {
 	}
 
 	private pickDescription(desc?: string | { value?: string }): string | undefined {
-		if (!desc) return undefined;
+		if (!desc) {
+			return undefined;
+		}
 		return typeof desc === 'string' ? desc : desc.value;
 	}
 
@@ -121,7 +127,9 @@ export class OpenLibraryAPI extends APIModel {
 				}),
 		);
 
-		if (!responseResult.ok) return err(responseResult.error);
+		if (!responseResult.ok) {
+			return err(responseResult.error);
+		}
 
 		const response = responseResult.value;
 		if (response.error !== undefined) {
@@ -163,7 +171,9 @@ export class OpenLibraryAPI extends APIModel {
 				}),
 		);
 
-		if (!responseResult.ok) return err(responseResult.error);
+		if (!responseResult.ok) {
+			return err(responseResult.error);
+		}
 
 		const response = responseResult.value;
 		if (response.error !== undefined) {
@@ -229,7 +239,9 @@ export class OpenLibraryAPI extends APIModel {
 			apiName: this.apiName,
 			bookKey,
 		});
-		if (!bookResult.ok) return err(bookResult.error);
+		if (!bookResult.ok) {
+			return err(bookResult.error);
+		}
 
 		const book = bookResult.value;
 		const olid = bookKey.replace(/^\/books\//i, '').replace(/^\/isbn\//i, '');
@@ -308,7 +320,9 @@ export class OpenLibraryAPI extends APIModel {
 				}),
 		);
 
-		if (!responseResult.ok) return err(responseResult.error);
+		if (!responseResult.ok) {
+			return err(responseResult.error);
+		}
 
 		const response = responseResult.value;
 		if (response.error !== undefined) {
