@@ -43,7 +43,7 @@ function replaceTag(match: string, mediaTypeModel: MediaTypeModel, ignoreUndefin
 			return ignoreUndefined ? '' : '{{ INVALID TEMPLATE TAG - object undefined }}';
 		}
 
-		// eslint-disable-next-line @typescript-eslint/no-base-to-string
+		// eslint-disable-next-line @typescript-eslint/no-base-to-string -- Preserve legacy template formatting for metadata values, including objects.
 		return obj?.toString() ?? 'null';
 	} else if (parts.length === 2) {
 		const operator = parts[0];
@@ -61,7 +61,7 @@ function replaceTag(match: string, mediaTypeModel: MediaTypeModel, ignoreUndefin
 				return '{{ INVALID TEMPLATE TAG - operator LIST is only applicable on an array }}';
 			}
 
-			return obj.map((e: unknown) => `- ${e}`).join('\n');
+			return obj.map((e: unknown) => `- ${String(e)}`).join('\n');
 		} else if (operator === 'ENUM') {
 			if (!Array.isArray(obj)) {
 				return '{{ INVALID TEMPLATE TAG - operator ENUM is only applicable on an array }}';

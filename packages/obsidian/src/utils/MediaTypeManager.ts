@@ -162,6 +162,6 @@ export class MediaTypeManager {
 			return new BookModel(obj);
 		}
 
-		throw new Error(`Unknown media type: ${mediaType}`);
+		throw new Error(`Unknown media type: ${mediaType as string}`);
 	}
 }

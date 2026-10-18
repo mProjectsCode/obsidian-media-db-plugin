@@ -73,7 +73,7 @@ export class PropertyMappingModel {
 				// a mapped property shares the same name with an original property
 				return {
 					res: false,
-					err: new PropertyMappingNameConflictError(`Remapped property (${property}) may not share it's new name with an existing property.`),
+					err: new PropertyMappingNameConflictError(`Remapped property (${property.toString()}) may not share it's new name with an existing property.`),
 				};
 			}
 		}

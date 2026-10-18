@@ -268,7 +268,7 @@ export class VNDBAPI extends APIModel {
 		if (vnData.results.length !== 1) {
 			return err({
 				kind: MDBErrorKind.Api,
-				message: `MDB | Expected 1 result from query, got ${vnData.results.length}.`,
+				message: `MDB | Expected 1 result from query, got ${vnData.results.length as number}.`,
 				userMessage: 'Unexpected VNDB response.',
 				context: { apiName: this.apiName, id },
 			});

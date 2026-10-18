@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access -- This adapter consumes Obsidian's untyped JSON response without a ComicVine schema. */
 
 import { requestUrl } from 'obsidian';
 import { APIModel } from 'packages/obsidian/src/api/APIModel';
@@ -168,3 +168,5 @@ export class ComicVineAPI extends APIModel {
 		return this.plugin.settings.ComicVineAPI_disabledMediaTypes;
 	}
 }
+
+/* eslint-enable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access -- End of the untyped ComicVine response adapter. */
