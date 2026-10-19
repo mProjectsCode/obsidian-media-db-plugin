@@ -1,8 +1,7 @@
-/* eslint-disable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access -- This adapter consumes Obsidian's untyped JSON response without a ComicVine schema. */
-
 import { requestUrl } from 'obsidian';
 import { APIModel } from 'packages/obsidian/src/api/APIModel';
 import type MediaDbPlugin from 'packages/obsidian/src/main';
+import type { ComicMangaData } from 'packages/obsidian/src/models/ComicMangaModel';
 import { ComicMangaModel } from 'packages/obsidian/src/models/ComicMangaModel';
 import type { MediaTypeModel } from 'packages/obsidian/src/models/MediaTypeModel';
 import { Logger } from 'packages/obsidian/src/utils/Logger';
@@ -12,7 +11,25 @@ import { MediaType } from 'packages/obsidian/src/utils/MediaType';
 import type { Result } from 'packages/obsidian/src/utils/result';
 import { err, fromPromise, ok } from 'packages/obsidian/src/utils/result';
 
-// sadly no open api schema available
+// These types describe only the fields consumed below. Scalar metadata remains unknown
+// because the adapter passes it through to the model without runtime validation.
+interface ComicVineVolume {
+	id: string | number;
+	name?: unknown;
+	start_year?: unknown;
+	publisher?: { name?: unknown } | null;
+	aliases?: unknown;
+	deck?: unknown;
+	people?: unknown;
+	site_detail_url?: unknown;
+	count_of_issues?: unknown;
+	image?: { original_url?: unknown } | null;
+	status?: unknown;
+}
+
+interface ComicVineResponse<T> {
+	results: T;
+}
 
 export class ComicVineAPI extends APIModel {
 	plugin: MediaDbPlugin;
@@ -66,11 +83,13 @@ export class ComicVineAPI extends APIModel {
 			});
 		}
 
-		const data = await fetchData.json;
+		// Preserve the existing unchecked JSON boundary; do not normalize response values.
+		const data = (await fetchData.json) as ComicVineResponse<ComicVineVolume[]>;
 		// console.debug(data);
 		const ret: MediaTypeModel[] = [];
 		for (const result of data.results) {
 			ret.push(
+				// The model already accepts this raw projection; retain scalar publisher/alias values.
 				new ComicMangaModel({
 					title: result.name,
 					englishTitle: result.name,
@@ -78,7 +97,7 @@ export class ComicVineAPI extends APIModel {
 					dataSource: this.apiName,
 					id: `4050-${result.id}`,
 					publishers: result.publisher?.name,
-				}),
+				} as unknown as ComicMangaData),
 			);
 		}
 
@@ -126,7 +145,8 @@ export class ComicVineAPI extends APIModel {
 			});
 		}
 
-		const data = await fetchData.json;
+		// Preserve the existing unchecked JSON boundary; do not normalize response values.
+		const data = (await fetchData.json) as ComicVineResponse<ComicVineVolume>;
 		const result = data.results;
 
 		const authors = result.people as
@@ -161,12 +181,10 @@ export class ComicVineAPI extends APIModel {
 					lastRead: '',
 					personalRating: 0,
 				},
-			}),
+			} as unknown as ComicMangaData),
 		);
 	}
 	getDisabledMediaTypes(): MediaType[] {
 		return this.plugin.settings.ComicVineAPI_disabledMediaTypes;
 	}
 }
-
-/* eslint-enable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access -- End of the untyped ComicVine response adapter. */

@@ -71,7 +71,7 @@ export class LegacyApiKeysModal extends Modal {
 
 		bottomSettingRow.addButton(btn => {
 			btn.setButtonText('Delete plaintext keys');
-			btn.setWarning();
+			btn.setDestructive().setCta();
 			btn.onClick(() => {
 				this.close();
 				this.onConfirm();
