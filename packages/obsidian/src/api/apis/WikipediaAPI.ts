@@ -54,7 +54,7 @@ export class WikipediaAPI extends APIModel {
 	}
 
 	async searchByTitle(title: string): Promise<Result<MediaTypeModel[], MDBError>> {
-		Logger.log(`MDB | api "${this.apiName}" queried by Title`);
+		Logger.debug(`MDB | api "${this.apiName}" queried by Title`);
 
 		const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(title)}&srlimit=20&utf8=&format=json&origin=*`;
 		const fetchData = await requestUrl({
@@ -106,7 +106,7 @@ export class WikipediaAPI extends APIModel {
 	}
 
 	async getById(id: string): Promise<Result<MediaTypeModel, MDBError>> {
-		Logger.log(`MDB | api "${this.apiName}" queried by ID`);
+		Logger.debug(`MDB | api "${this.apiName}" queried by ID`);
 
 		const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&prop=info&pageids=${encodeURIComponent(id)}&inprop=url&format=json&origin=*`;
 		const fetchData = await requestUrl({

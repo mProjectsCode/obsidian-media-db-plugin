@@ -60,7 +60,7 @@ export class TMDBMovieAPI extends APIModel {
 	}
 
 	async searchByTitle(title: string): Promise<Result<MediaTypeModel[], MDBError>> {
-		Logger.log(`MDB | api "${this.apiName}" queried by Title`);
+		Logger.debug(`MDB | api "${this.apiName}" queried by Title`);
 		const key = this.plugin.app.secretStorage.getSecret(this.plugin.settings.TMDBKeyId);
 
 		if (!key) {
@@ -154,7 +154,7 @@ export class TMDBMovieAPI extends APIModel {
 	}
 
 	async getById(id: string): Promise<Result<MediaTypeModel, MDBError>> {
-		Logger.log(`MDB | api "${this.apiName}" queried by ID`);
+		Logger.debug(`MDB | api "${this.apiName}" queried by ID`);
 		const key = this.plugin.app.secretStorage.getSecret(this.plugin.settings.TMDBKeyId);
 
 		if (!key) {

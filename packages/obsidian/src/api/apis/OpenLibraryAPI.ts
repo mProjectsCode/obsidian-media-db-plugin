@@ -146,7 +146,7 @@ export class OpenLibraryAPI extends APIModel {
 	}
 
 	async searchByTitle(title: string): Promise<Result<MediaTypeModel[], MDBError>> {
-		Logger.log(`MDB | api "${this.apiName}" queried by Title`);
+		Logger.debug(`MDB | api "${this.apiName}" queried by Title`);
 
 		const responseResult = await fromPromise(
 			this.client.GET('/search.json', {
@@ -222,7 +222,7 @@ export class OpenLibraryAPI extends APIModel {
 	}
 
 	async getById(id: string): Promise<Result<MediaTypeModel, MDBError>> {
-		Logger.log(`MDB | api "${this.apiName}" queried by ID`);
+		Logger.debug(`MDB | api "${this.apiName}" queried by ID`);
 
 		const normalizedId = this.normalizeId(id);
 		const kind = this.detectIdKind(normalizedId);

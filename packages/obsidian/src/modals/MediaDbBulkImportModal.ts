@@ -104,7 +104,7 @@ export class MediaDbBulkImportModal extends Modal {
 				btn.buttonEl.addClass('media-db-plugin-button');
 			})
 			.addButton(btn => {
-				btn.setButtonText('Ok');
+				btn.setButtonText('OK');
 				btn.setCta();
 				btn.onClick(() => {
 					this.submit();

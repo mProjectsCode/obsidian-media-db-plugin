@@ -124,7 +124,7 @@ export default class MediaDbPlugin extends Plugin {
 
 		this.addCommand({
 			id: 'open-media-db-id-search-modal',
-			name: 'Create entry by id',
+			name: 'Create entry by ID',
 			callback: () => this.entryHelper.createEntryWithIdSearchModal(),
 		});
 

@@ -30,7 +30,7 @@ export class LegacyApiKeysModal extends Modal {
 		});
 
 		intro.createEl('p', {
-			text: 'You will need to re-add your API keys using Obsidians encrypted Keychain storage in the plugins settings.',
+			text: 'You will need to re-add your API keys using Obsidian’s encrypted keychain storage in the plugin’s settings.',
 		});
 
 		const pre = wrapper.createEl('pre', { cls: 'media-db-plugin-legacy-keys-pre' });

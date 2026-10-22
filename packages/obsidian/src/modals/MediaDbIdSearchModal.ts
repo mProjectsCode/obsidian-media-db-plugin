@@ -46,7 +46,7 @@ export class MediaDbIdSearchModal extends Modal {
 
 	async search(): Promise<void> {
 		if (!this.query) {
-			new Notice('MDB | no Id entered');
+			new Notice('MDB | no ID entered');
 			return;
 		}
 
@@ -106,7 +106,7 @@ export class MediaDbIdSearchModal extends Modal {
 				btn.buttonEl.addClass('media-db-plugin-button');
 			})
 			.addButton(btn => {
-				btn.setButtonText('Ok');
+				btn.setButtonText('OK');
 				btn.setCta();
 				btn.onClick(() => {
 					void this.search();

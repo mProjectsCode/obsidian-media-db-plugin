@@ -77,7 +77,7 @@ export class IGDBAPI extends APIModel {
 				context: { apiName: this.apiName },
 			});
 		}
-		Logger.log(`MDB | Refreshing Twitch Auth Token for ${this.apiName}`);
+		Logger.debug(`MDB | Refreshing Twitch Auth Token for ${this.apiName}`);
 		const responseResult = await fromPromise(
 			requestUrl({
 				url: `https://id.twitch.tv/oauth2/token?client_id=${clientId}&client_secret=${clientSecret}&grant_type=client_credentials`,
@@ -112,7 +112,7 @@ export class IGDBAPI extends APIModel {
 	}
 
 	async searchByTitle(title: string): Promise<Result<MediaTypeModel[], MDBError>> {
-		Logger.log(`MDB | api "${this.apiName}" queried by Title`);
+		Logger.debug(`MDB | api "${this.apiName}" queried by Title`);
 		const clientId = this.plugin.app.secretStorage.getSecret(this.plugin.settings.IGDBClientId);
 		if (!clientId) {
 			return err({
@@ -175,7 +175,7 @@ export class IGDBAPI extends APIModel {
 	}
 
 	async getById(id: string): Promise<Result<MediaTypeModel, MDBError>> {
-		Logger.log(`MDB | api "${this.apiName}" queried by ID`);
+		Logger.debug(`MDB | api "${this.apiName}" queried by ID`);
 		const clientId = this.plugin.app.secretStorage.getSecret(this.plugin.settings.IGDBClientId);
 		if (!clientId) {
 			return err({

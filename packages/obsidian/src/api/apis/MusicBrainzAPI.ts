@@ -109,7 +109,7 @@ export class MusicBrainzAPI extends APIModel {
 	}
 
 	async searchByTitle(title: string): Promise<Result<MediaTypeModel[], MDBError>> {
-		Logger.log(`MDB | api "${this.apiName}" queried by Title`);
+		Logger.debug(`MDB | api "${this.apiName}" queried by Title`);
 
 		const searchUrl = `https://musicbrainz.org/ws/2/release-group?query=${encodeURIComponent(title)}&limit=20&fmt=json`;
 
@@ -173,7 +173,7 @@ export class MusicBrainzAPI extends APIModel {
 	}
 
 	async getById(id: string): Promise<Result<MediaTypeModel, MDBError>> {
-		Logger.log(`MDB | api "${this.apiName}" queried by ID`);
+		Logger.debug(`MDB | api "${this.apiName}" queried by ID`);
 
 		// Fetch release group
 		const groupUrl = `https://musicbrainz.org/ws/2/release-group/${encodeURIComponent(id)}?inc=releases+artists+tags+ratings+genres&fmt=json`;
@@ -221,7 +221,7 @@ export class MusicBrainzAPI extends APIModel {
 
 		// Fetch recordings for the first release
 		const releaseUrl = `https://musicbrainz.org/ws/2/release/${firstRelease.id}?inc=recordings+artists&fmt=json`;
-		Logger.log(`MDB | Fetching release recordings from: ${releaseUrl}`);
+		Logger.debug(`MDB | Fetching release recordings from: ${releaseUrl}`);
 
 		const releaseResponseResult = await fromPromise(
 			requestUrl({

@@ -36,7 +36,7 @@ export class MALAPIManga extends APIModel {
 	}
 
 	async searchByTitle(title: string): Promise<Result<MediaTypeModel[], MDBError>> {
-		Logger.log(`MDB | api "${this.apiName}" queried by Title`);
+		Logger.debug(`MDB | api "${this.apiName}" queried by Title`);
 
 		const client = createClient<paths>({ baseUrl: 'https://api.tenrai.org/v1/' });
 
@@ -107,7 +107,7 @@ export class MALAPIManga extends APIModel {
 	}
 
 	async getById(id: string): Promise<Result<MediaTypeModel, MDBError>> {
-		Logger.log(`MDB | api "${this.apiName}" queried by ID`);
+		Logger.debug(`MDB | api "${this.apiName}" queried by ID`);
 
 		const client = createClient<paths>({ baseUrl: 'https://api.tenrai.org/v1/' });
 

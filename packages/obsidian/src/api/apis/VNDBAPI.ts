@@ -203,7 +203,7 @@ export class VNDBAPI extends APIModel {
 	}
 
 	async searchByTitle(title: string): Promise<Result<MediaTypeModel[], MDBError>> {
-		Logger.log(`MDB | api "${this.apiName}" queried by Title`);
+		Logger.debug(`MDB | api "${this.apiName}" queried by Title`);
 
 		/* SFW Filter: has ANY official&&complete&&standalone&&SFW release
 		            OR has NO  official&&standalone&&NSFW release
@@ -254,7 +254,7 @@ export class VNDBAPI extends APIModel {
 	}
 
 	async getById(id: string): Promise<Result<MediaTypeModel, MDBError>> {
-		Logger.log(`MDB | api "${this.apiName}" queried by ID`);
+		Logger.debug(`MDB | api "${this.apiName}" queried by ID`);
 
 		const vnDataResult = await this.postVNQuery(`{
 			"filters": ["id", "=", "${id}"],

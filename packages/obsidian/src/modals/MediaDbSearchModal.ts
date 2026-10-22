@@ -56,7 +56,7 @@ export class MediaDbSearchModal extends Modal {
 		const types: MediaType[] = this.selectedTypes;
 
 		if (types.length === 0) {
-			new Notice('MDB | No Type selected');
+			new Notice('MDB | No type selected');
 			return;
 		}
 
@@ -131,7 +131,7 @@ export class MediaDbSearchModal extends Modal {
 				btn.buttonEl.addClass('media-db-plugin-button');
 			})
 			.addButton(btn => {
-				btn.setButtonText('Ok');
+				btn.setButtonText('OK');
 				btn.setCta();
 				btn.onClick(() => {
 					void this.search();

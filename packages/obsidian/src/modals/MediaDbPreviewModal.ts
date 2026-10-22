@@ -69,7 +69,7 @@ export class MediaDbPreviewModal extends Modal {
 			btn.buttonEl.addClass('media-db-plugin-button');
 		});
 		bottomSettingRow.addButton(btn => {
-			btn.setButtonText('Ok');
+			btn.setButtonText('OK');
 			btn.setCta();
 			btn.onClick(() => this.submitCallback?.({ confirmed: true }));
 			btn.buttonEl.addClass('media-db-plugin-button');
