@@ -1,6 +1,6 @@
 # Changelog
 
-# Unreleased
+# 0.10.0
 
 - Migrated settings to the new Obsidian settings API. This requires Obsidian version 1.13.0 or higher.
 - Reorganized settings into pages for API credentials and individual media types
