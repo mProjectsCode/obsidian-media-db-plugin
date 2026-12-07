@@ -1,5 +1,13 @@
 # Changelog
 
+# Unreleased
+
+- Migrated settings to the new Obsidian settings API. This requires Obsidian version 1.13.0 or higher.
+- Reorganized settings into pages for API credentials and individual media types
+- Reworked property mapping editing with validation and explicit Save and Cancel actions
+- Various internal improvements and dependency updates
+- Fixed Obsidian review findings
+
 # 0.9.1
 
 - Fixed plugin failing to load when no `data.json` was present [#285](https://github.com/mProjectsCode/obsidian-media-db-plugin/pull/285) (thanks ltctceplrm)
