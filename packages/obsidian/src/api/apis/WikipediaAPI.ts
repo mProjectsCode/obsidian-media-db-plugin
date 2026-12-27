@@ -73,8 +73,8 @@ export class WikipediaAPI extends APIModel {
 			});
 		}
 
-		const response = fetchData as { status: number; json(): Promise<unknown> };
-		const dataResult = await fromPromise(response.json(), cause =>
+		// `json` is a property here, not a method like in fetch, and reading it throws when the body is not valid JSON
+		const dataResult = await fromPromise((async (): Promise<unknown> => fetchData.json as unknown)(), cause =>
 			toMdbError(cause, {
 				kind: MDBErrorKind.Network,
 				message: `MDB | Failed to parse response from ${this.apiName}`,
@@ -124,8 +124,8 @@ export class WikipediaAPI extends APIModel {
 			});
 		}
 
-		const response = fetchData as { status: number; json(): Promise<unknown> };
-		const dataResult = await fromPromise(response.json(), cause =>
+		// `json` is a property here, not a method like in fetch, and reading it throws when the body is not valid JSON
+		const dataResult = await fromPromise((async (): Promise<unknown> => fetchData.json as unknown)(), cause =>
 			toMdbError(cause, {
 				kind: MDBErrorKind.Network,
 				message: `MDB | Failed to parse response from ${this.apiName}`,
