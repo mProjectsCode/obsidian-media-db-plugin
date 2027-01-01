@@ -1,15 +1,16 @@
-import { requestUrl } from 'obsidian';
 import { APIModel } from 'packages/obsidian/src/api/APIModel';
+import type { MusicBrainzClient } from 'packages/obsidian/src/api/apis/MusicBrainzClient';
+import { MUSICBRAINZ_API_NAME, musicBrainzClient } from 'packages/obsidian/src/api/apis/MusicBrainzClient';
 import type MediaDbPlugin from 'packages/obsidian/src/main';
 import type { MediaTypeModel } from 'packages/obsidian/src/models/MediaTypeModel';
 import { MusicReleaseModel } from 'packages/obsidian/src/models/MusicReleaseModel';
 import { Logger } from 'packages/obsidian/src/utils/Logger';
 import type { MDBError } from 'packages/obsidian/src/utils/MDBError';
-import { MDBErrorKind, toMdbError } from 'packages/obsidian/src/utils/MDBError';
+import { MDBErrorKind } from 'packages/obsidian/src/utils/MDBError';
 import { MediaType } from 'packages/obsidian/src/utils/MediaType';
 import type { Result } from 'packages/obsidian/src/utils/result';
-import { err, fromPromise, ok } from 'packages/obsidian/src/utils/result';
-import { contactEmail, getLanguageName, mediaDbVersion, pluginName } from 'packages/obsidian/src/utils/Utils';
+import { err, ok } from 'packages/obsidian/src/utils/result';
+import { getLanguageName } from 'packages/obsidian/src/utils/Utils';
 
 // sadly no open api schema available
 
@@ -98,56 +99,33 @@ export class MusicBrainzAPI extends APIModel {
 	plugin: MediaDbPlugin;
 	apiDateFormat: string = 'YYYY-MM-DD';
 
-	constructor(plugin: MediaDbPlugin) {
+	constructor(
+		plugin: MediaDbPlugin,
+		private readonly client: MusicBrainzClient = musicBrainzClient,
+	) {
 		super();
 
 		this.plugin = plugin;
-		this.apiName = 'MusicBrainz API';
+		this.apiName = MUSICBRAINZ_API_NAME;
 		this.apiDescription = 'Free API for music albums.';
 		this.apiUrl = 'https://musicbrainz.org/';
 		this.types = [MediaType.MusicRelease];
 	}
 
 	async searchByTitle(title: string): Promise<Result<MediaTypeModel[], MDBError>> {
-		Logger.debug(`MDB | api "${this.apiName}" queried by Title`);
-
 		const searchUrl = `https://musicbrainz.org/ws/2/release-group?query=${encodeURIComponent(title)}&limit=20&fmt=json`;
-
-		const fetchDataResult = await fromPromise(
-			requestUrl({
-				url: searchUrl,
-				headers: {
-					'User-Agent': `${pluginName}/${mediaDbVersion} (${contactEmail})`,
-				},
-			}),
-			cause =>
-				toMdbError(cause, {
-					kind: MDBErrorKind.Network,
-					message: `MDB | Network error querying ${this.apiName}`,
-					userMessage: `Network error querying ${this.apiName}`,
-					context: { apiName: this.apiName, title },
-				}),
-		);
-		if (!fetchDataResult.ok) {
-			return err(fetchDataResult.error);
-		}
-		const fetchData = fetchDataResult.value;
-
-		// console.debug(fetchData);
-
-		if (fetchData.status !== 200) {
-			return err({
-				kind: MDBErrorKind.Api,
-				message: `MDB | Received status code ${fetchData.status} from ${this.apiName}.`,
-				userMessage: `Received status code ${fetchData.status} from ${this.apiName}.`,
-				context: { apiName: this.apiName, status: fetchData.status },
-			});
+		const response = await this.client.getJson('search', searchUrl);
+		if (!response.ok) {
+			return response;
 		}
 
-		const data = (await fetchData.json) as {
-			'release-groups': SearchResponse[];
-		};
-		// console.debug(data);
+		const data = response.value as { 'release-groups'?: SearchResponse[] } | null;
+		if (!Array.isArray(data?.['release-groups'])) {
+			const message = 'MusicBrainz search response is missing release groups';
+			Logger.error(`MDB | ${message}`);
+			return err({ kind: MDBErrorKind.Api, message, userMessage: message, context: { apiName: this.apiName } });
+		}
+
 		const ret: MediaTypeModel[] = [];
 
 		for (const result of data['release-groups']) {
@@ -173,40 +151,13 @@ export class MusicBrainzAPI extends APIModel {
 	}
 
 	async getById(id: string): Promise<Result<MediaTypeModel, MDBError>> {
-		Logger.debug(`MDB | api "${this.apiName}" queried by ID`);
-
-		// Fetch release group
 		const groupUrl = `https://musicbrainz.org/ws/2/release-group/${encodeURIComponent(id)}?inc=releases+artists+tags+ratings+genres&fmt=json`;
-		const groupResponseResult = await fromPromise(
-			requestUrl({
-				url: groupUrl,
-				headers: {
-					'User-Agent': `${pluginName}/${mediaDbVersion} (${contactEmail})`,
-				},
-			}),
-			cause =>
-				toMdbError(cause, {
-					kind: MDBErrorKind.Network,
-					message: `MDB | Network error querying ${this.apiName}`,
-					userMessage: `Network error querying ${this.apiName}`,
-					context: { apiName: this.apiName, id },
-				}),
-		);
-		if (!groupResponseResult.ok) {
-			return err(groupResponseResult.error);
-		}
-		const groupResponse = groupResponseResult.value;
-
-		if (groupResponse.status !== 200) {
-			return err({
-				kind: MDBErrorKind.Api,
-				message: `MDB | Received status code ${groupResponse.status} from ${this.apiName}.`,
-				userMessage: `Received status code ${groupResponse.status} from ${this.apiName}.`,
-				context: { apiName: this.apiName, status: groupResponse.status, id },
-			});
+		const groupResponse = await this.client.getJson('release-group', groupUrl);
+		if (!groupResponse.ok) {
+			return groupResponse;
 		}
 
-		const result = (await groupResponse.json) as IdResponse;
+		const result = groupResponse.value as IdResponse;
 
 		// Get ID of the first release
 		const firstRelease = result.releases?.[0];
@@ -220,39 +171,13 @@ export class MusicBrainzAPI extends APIModel {
 		}
 
 		// Fetch recordings for the first release
-		const releaseUrl = `https://musicbrainz.org/ws/2/release/${firstRelease.id}?inc=recordings+artists&fmt=json`;
-		Logger.debug(`MDB | Fetching release recordings from: ${releaseUrl}`);
-
-		const releaseResponseResult = await fromPromise(
-			requestUrl({
-				url: releaseUrl,
-				headers: {
-					'User-Agent': `${pluginName}/${mediaDbVersion} (${contactEmail})`,
-				},
-			}),
-			cause =>
-				toMdbError(cause, {
-					kind: MDBErrorKind.Network,
-					message: `MDB | Network error querying ${this.apiName}`,
-					userMessage: `Network error querying ${this.apiName}`,
-					context: { apiName: this.apiName, id, releaseId: firstRelease.id },
-				}),
-		);
-		if (!releaseResponseResult.ok) {
-			return err(releaseResponseResult.error);
-		}
-		const releaseResponse = releaseResponseResult.value;
-
-		if (releaseResponse.status !== 200) {
-			return err({
-				kind: MDBErrorKind.Api,
-				message: `MDB | Received status code ${releaseResponse.status} from ${this.apiName}.`,
-				userMessage: `Received status code ${releaseResponse.status} from ${this.apiName}.`,
-				context: { apiName: this.apiName, status: releaseResponse.status, id, releaseId: firstRelease.id },
-			});
+		const releaseUrl = `https://musicbrainz.org/ws/2/release/${encodeURIComponent(firstRelease.id)}?inc=recordings+artists&fmt=json`;
+		const releaseResponse = await this.client.getJson('recordings', releaseUrl);
+		if (!releaseResponse.ok) {
+			return releaseResponse;
 		}
 
-		const releaseData = (await releaseResponse.json) as MediaResponse;
+		const releaseData = releaseResponse.value as MediaResponse;
 		const tracks = extractTracksFromMedia(releaseData.media);
 
 		// Calculate total album length for the first release
@@ -262,8 +187,6 @@ export class MusicBrainzAPI extends APIModel {
 				return typeof len === 'number' && !isNaN(len) ? sum + len : sum;
 			}, 0) ?? 0;
 		const albumLengthCalc = millisecondsToMinutes(totalrawLength);
-
-		Logger.debug(releaseData);
 
 		return ok(
 			new MusicReleaseModel({
