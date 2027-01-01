@@ -1,4 +1,5 @@
 import type { APIModel } from 'packages/obsidian/src/api/APIModel';
+import { MUSICBRAINZ_API_NAME } from 'packages/obsidian/src/api/apis/MusicBrainzClient';
 import type { MediaTypeModel } from 'packages/obsidian/src/models/MediaTypeModel';
 import { Logger } from 'packages/obsidian/src/utils/Logger';
 import type { MDBError } from 'packages/obsidian/src/utils/MDBError';
@@ -41,6 +42,9 @@ export class APIManager {
 		}
 
 		if (items.length === 0 && warnings.length > 0) {
+			if (apis.length === 1 && apis[0].apiName === MUSICBRAINZ_API_NAME) {
+				return err(warnings[0]);
+			}
 			// If all APIs failed, surface an error (using the first as representative)
 			return err(
 				toMdbError(warnings[0], {
