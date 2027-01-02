@@ -53,7 +53,9 @@ export class MediaDbFileHelper {
 		if (this.plugin.settings.imageDownload) {
 			const imageResult = await this.downloadImageForMediaModel(mediaTypeModel);
 			if (!imageResult.ok) {
-				return imageResult;
+				// The poster is optional, so a failed download is reported and the note is
+				// still created from the metadata the API returned.
+				this.plugin.errorReporter.report(imageResult.error);
 			}
 		}
 
