@@ -1,6 +1,8 @@
 import { expect, test } from 'bun:test';
 import type { TFile } from 'obsidian';
+import { TFolder } from 'obsidian';
 import { MediaDbFileHelper } from 'packages/obsidian/src/utils/MediaDbFileHelper';
+import type { MDBError } from 'packages/obsidian/src/utils/MDBError';
 
 function createHelper(fileContent = '', frontmatter: Record<string, unknown> = {}): MediaDbFileHelper {
 	return new MediaDbFileHelper({
@@ -53,4 +55,50 @@ test('getMetadataFromFileCache returns a clone instead of cache object reference
 	(metadata.nested as { rating: number }).rating = 1;
 
 	expect(frontmatter.nested.rating).toBe(9);
+});
+
+test('a failed poster download still creates the note and reports the failure', async () => {
+	const folder = Object.assign(new TFolder(), { path: '' });
+	const createdPaths: string[] = [];
+	const reported: MDBError[] = [];
+	const helper = new MediaDbFileHelper({
+		app: {
+			metadataCache: { getFileCache: () => ({ frontmatter: {} }) },
+			vault: {
+				getAbstractFileByPath: (path: string) => (path === '/' ? folder : undefined),
+				createFolder: async () => {
+					throw new Error('poster download failed');
+				},
+				create: async (path: string) => {
+					createdPaths.push(path);
+					return { path } as TFile;
+				},
+			},
+		},
+		settings: { imageDownload: true, imageFolder: 'images', useDefaultFrontMatter: true, openNoteInNewTab: false, enableTemplaterIntegration: false },
+		modelPropertyMapper: { convertObject: (value: unknown) => value },
+		mediaTypeManager: {
+			getTemplate: async () => '',
+			getFolder: async () => folder,
+			getFileName: () => 'Arrival (2016)',
+		},
+		errorReporter: { report: (error: MDBError) => reported.push(error) },
+	} as never);
+	const model = {
+		id: '1',
+		type: 'movie',
+		dataSource: 'OMDb',
+		title: 'Arrival',
+		year: 2016,
+		image: 'https://example.com/poster.jpg',
+		toMetaDataObject: () => ({ title: 'Arrival' }),
+	};
+
+	const result = await helper.createMediaDbNoteFromModel(model as never, { attachTemplate: true });
+
+	expect(result.ok).toBe(true);
+	expect(createdPaths).toEqual(['/Arrival (2016).md']);
+	expect(reported).toHaveLength(1);
+	expect(reported[0]?.message).toBe('MDB | Failed to download image');
+	expect(model.image).toBe('https://example.com/poster.jpg');
 });
